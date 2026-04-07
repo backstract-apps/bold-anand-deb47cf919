@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: bold-anand-deb47cf919-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-ba43c7-coll-9f12ea114bbb4e60855e2573f93f8677/ # e.g. /infallible-naveen-... bold-anand-deb47cf919/
+  scaleTargetRef:
+    name: bold-anand-deb47cf919-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: bold-anand-deb47cf919-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
